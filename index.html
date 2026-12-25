@@ -1719,4 +1719,253 @@ window.addEventListener('scroll',fabShow,{passive:true});
 setTimeout(fabShow,600);setTimeout(fabShow,2000);
 sres.addEventListener('click',function(ev){var c=ev.target&&ev.target.closest?ev.target.closest('.wys-chip'):null;if(!c)return;var w=c.getAttribute('data-w');if(!w)return;/*WY-CHIPW*/ev.preventDefault();ev.stopPropagation();try{sin.value=w;render();sin.focus();}catch(e2){}});
 })();
-</script><!--/WY-XUN--></body></html>
+</script><!--/WY-XUN--><!--WY-NAV--><style id="wy-nav-css">
+#sbTip{display:none!important}
+/* 左欄：目前這一章的各節（小方塊）；一品一節點的卷，補上各章 */
+.wn-tiles{display:none;flex-wrap:wrap;justify-content:center;gap:4px;width:92px;margin:2px auto 8px;font-family:"Noto Sans TC",sans-serif}
+.wn-tiles.on{display:flex}
+.wn-tiles a{width:26px;height:25px;line-height:24px;text-align:center;font-size:13.5px;border-radius:7px;text-decoration:none;color:#d4c4a8;border:1px solid rgba(212,168,75,.34);box-sizing:border-box;transition:background .15s}
+.wn-tiles a:hover,.wn-tiles a:focus-visible{background:rgba(184,134,11,.4);color:#fff;outline:0}
+.wn-tiles a.on{background:#d4a84b;color:#1e1a14;font-weight:700;border-color:#d4a84b}
+.wn-chs{display:none;flex-direction:column;width:100%;gap:1px;margin:0 0 6px}
+.wn-chs.on{display:flex}
+.wn-ch{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 5px;text-decoration:none;color:#d4c4a8;border-radius:8px;font-family:"Noto Sans TC",sans-serif}
+.wn-ch:hover{background:rgba(184,134,11,.16)}
+.wn-ch.on{background:rgba(184,134,11,.24)}
+.wn-ch i{font-style:normal;width:27px;height:27px;line-height:25px;border-radius:50%;border:1.3px solid #b8860b;color:#d4a84b;text-align:center;font-size:14.5px;font-weight:600;box-sizing:border-box}
+.wn-ch.on i{background:#b8860b;color:#1e1a14}
+.wn-ch span{font-size:12.5px;line-height:1.35;text-align:center;opacity:.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 章內目錄（滑到左欄的章，或手機按選單鈕時出現） */
+#wnFly{position:fixed;left:100px;top:0;width:372px;max-height:calc(100vh - 24px);z-index:8996;display:none;flex-direction:column;background:#fffdf7;color:#2c2416;border:1px solid #d4c4a8;border-left:4px solid #b8860b;border-radius:0 12px 12px 0;box-shadow:0 10px 34px rgba(44,36,22,.28);font-family:"Noto Sans TC",sans-serif;box-sizing:border-box}
+#wnFly.on{display:flex}
+#wnFly:before{content:"";position:absolute;left:-14px;top:0;width:14px;height:100%}
+.wn-fh{padding:13px 18px 10px;border-bottom:1px solid #ede3d0;display:block;text-decoration:none;color:#8b5e3c;font-size:17px;font-weight:700;line-height:1.5}
+.wn-fh small{display:block;font-size:13px;font-weight:400;color:#6b5b4b;letter-spacing:1px}
+a.wn-fh:hover{background:#f8f1e2}
+.wn-fl{overflow-y:auto;padding:6px 8px 12px;overscroll-behavior:contain}
+.wn-fs{border-radius:9px;padding:6px 10px 7px}
+.wn-fs.on{background:#f5ecd8}
+.wn-ft{display:flex;gap:9px;text-decoration:none;color:#2c2416;font-size:16px;line-height:1.55;border-radius:6px}
+.wn-ft b{flex:none;width:23px;height:23px;margin-top:1px;line-height:23px;text-align:center;border-radius:6px;background:#efe5d0;color:#7a5230;font-size:13.5px}
+.wn-fs.on .wn-ft b{background:#8b5e3c;color:#fff}
+.wn-fs.on .wn-ft span{font-weight:700}
+.wn-ft:hover span{color:#8b2500;text-decoration:underline;text-underline-offset:4px}
+.wn-fu{display:flex;flex-wrap:wrap;gap:1px 4px;margin:2px 0 0 32px}
+.wn-fu a{font-size:13.8px;line-height:1.6;color:#6b5b4b;text-decoration:none;padding:1px 5px;border-radius:5px}
+.wn-fu a:before{content:"·";margin-right:4px;color:#b8860b;font-weight:700}
+.wn-fu a:hover{background:#ead9b8;color:#5a3414}
+/* 右欄：這一節的小塊 */
+#wnSec{position:fixed;top:92px;z-index:90;display:none;flex-direction:column;max-height:calc(100vh - 232px);font-family:"Noto Sans TC",sans-serif;box-sizing:border-box}
+#wnSec.on{display:flex}
+.wn-sh{font-size:13px;color:#7a5230;line-height:1.5;padding:0 0 7px 11px;font-weight:700}
+.wn-sl{overflow-y:auto;border-left:2px solid #e2d5bb;scrollbar-width:none}
+.wn-sl::-webkit-scrollbar{display:none}
+.wn-sl a{display:block;text-decoration:none;color:#6b5b4b;font-size:14.5px;line-height:1.45;padding:5px 6px 5px 11px;margin-left:-2px;border-left:2px solid transparent;border-radius:0 6px 6px 0}
+.wn-sl a:hover{background:#efe5d0;color:#5a3414}
+.wn-sl a.on{border-left-color:#8b2500;color:#8b2500;font-weight:700}
+.wn-sl a.sub{font-size:13px;padding:3px 6px 3px 22px;color:#7d6d5c}
+.wn-sl a.sub.on{color:#8b2500}
+.wn-pn{display:flex;gap:6px;padding:10px 0 0 9px}
+.wn-pn a{flex:1;text-align:center;text-decoration:none;font-size:13px;line-height:28px;color:#7a5230;background:#f3ead8;border:1px solid #dccaa6;border-radius:15px;white-space:nowrap}
+.wn-pn a:hover{background:#8b5e3c;color:#fff}
+.wn-pn a.off{visibility:hidden}
+/* 手機與窄視窗：上方一條「現在讀到」 */
+#wnPill{position:fixed;left:66px;right:12px;top:14px;height:44px;z-index:125;display:none;align-items:center;gap:9px;padding:0 13px;background:rgba(30,26,20,.95);color:#f0e6d2;border:1px solid rgba(184,134,11,.7);border-radius:10px;font:500 15px/1.3 "Noto Sans TC",sans-serif;box-sizing:border-box;text-align:left;cursor:pointer;transition:transform .22s,opacity .22s}
+#wnPill.on{display:flex}
+#sb.open~#wnPill{display:none}
+#wnPill.up{transform:translateY(-70px);opacity:0;pointer-events:none}
+#wnPill b{flex:none;color:#d4a84b;font-weight:700}
+#wnPill span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#wnPill i{flex:none;font-style:normal;color:#d4a84b;font-size:12px}
+#wnSheet{position:fixed;left:12px;right:12px;top:64px;max-height:calc(100vh - 90px);z-index:8996;display:none;flex-direction:column;background:#fffdf7;border:1px solid #d4c4a8;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:14px 12px 12px;box-sizing:border-box;font-family:"Noto Sans TC",sans-serif}
+#wnSheet.on{display:flex}
+#wnSheet .wn-sl a{font-size:16.5px;padding:8px 8px 8px 14px}
+#wnSheet .wn-sl a.sub{font-size:15px;padding:6px 8px 6px 28px}
+#wnSheet .wn-sh{font-size:15px}
+#wnSheet .wn-pn a{font-size:15px;line-height:38px;border-radius:20px}
+#wnVeil{position:fixed;inset:0;z-index:95;display:none;background:rgba(30,26,20,.28)}
+#wnVeil.on{display:block}
+@media(max-width:900px){#wnFly{left:100px;right:10px;width:auto;top:12px!important;border-radius:0 12px 12px 0}
+ .wn-ft{font-size:16.5px;padding:3px 0}.wn-fu a{font-size:15px;padding:4px 6px}}
+@media(min-width:901px){#wnPill{left:116px;right:auto;width:min(460px,calc(100vw - 420px))}#wnSheet{left:116px;right:auto;width:min(460px,calc(100vw - 420px))}}
+@media print{#wnFly,#wnSec,#wnPill,#wnSheet,#wnVeil{display:none!important}}
+</style><script id="wy-nav-js">
+(function(){
+'use strict';
+if(window.__wyNav)return;window.__wyNav=1;
+var CN='一二三四五六七八九十',D=document,W=window;
+function cn(n){return n<=10?CN[n-1]:n<20?'十'+CN[n-11]:String(n);}
+function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function tx(e){return e?(e.textContent||'').replace(/\s+/g,' ').trim():'';}
+var T=[],frames=[],items=[],ready=0,cur={c:null,s:null,b:null},typeB=false,hold=0;
+/* 內頁樣式：地圖的節名可點，多一排「這一節裡」 */
+var ICSS='.rx-rmap a.rx-rm{text-decoration:none;cursor:pointer;color:#5f4a30;border:1px solid #dccaa6;transition:background .15s,color .15s,border-color .15s}'
++'.rx-rmap a.rx-rm.on{color:#fff;border-color:#8b5e3c}'
++'.rx-rmap a.rx-rm:hover,.rx-rmap a.rx-rm:focus-visible{background:#8b5e3c;color:#fff;border-color:#8b5e3c;outline:0}'
++'.wn-in{display:flex;flex-wrap:wrap;align-items:center;gap:7px 7px;margin-top:14px;padding-top:13px;border-top:1px dashed #dccaa6;font-family:"Noto Sans TC",sans-serif;font-size:14.5px}'
++'.wn-in em{font-style:normal;color:#8b7a62;margin-right:3px}'
++'.wn-in a{text-decoration:none;color:#7a4f2a;border:1px solid #d6bf94;background:#fffdf7;border-radius:7px;padding:3px 10px;cursor:pointer;transition:background .15s}'
++'.wn-in a:hover,.wn-in a:focus-visible{background:#f5e6c8;outline:0}'
++'@keyframes wnf{0%{box-shadow:0 0 0 5px rgba(184,134,11,.5)}100%{box-shadow:0 0 0 5px rgba(184,134,11,0)}}.wn-flash{animation:wnf 1.6s ease-out 1;border-radius:8px}'
++'@media(max-width:700px){.wn-in{font-size:15.5px}.wn-in a{padding:6px 12px}.rx-rmap a.rx-rm{padding:7px 13px}}';
+var NAME=[['rx-src','原典'],['rx-rdc','逐句對讀'],['rx-ly','論義提要'],['rx-do','試著做'],['rx-qa','讀後自測'],['rx-fig','圖解']];
+function kind(e){
+  var c=e.classList;if(!c)return null;
+  if(c.contains('rx-guide')){var l=tx(e.querySelector('.rx-lbl')).replace(/\s/g,'');return l.indexOf('地圖')>=0?'先看地圖':l.indexOf('鑰匙')>=0?'讀法鑰匙':null;}
+  if(c.contains('deep-note'))return tx(e.querySelector('.dn-lbl')).indexOf('總整理')>=0?'本章總整理':'白話深解';
+  for(var i=0;i<NAME.length;i++)if(c.contains(NAME[i][0]))return NAME[i][1];
+  return null;}
+function scan(){
+  frames=[].slice.call(D.querySelectorAll('iframe.ch-frame'));if(!frames.length)return false;
+  var out=[],ok=true;
+  frames.forEach(function(f,p){
+    var d=null;try{d=f.contentDocument;}catch(e){}
+    if(!d||d.readyState!=='complete'){ok=false;return;}
+    var cs=d.body?[].slice.call(d.querySelectorAll('section.chapter')):[];
+    if(!cs.length||!tx(cs[0].querySelector('h2'))){ok=false;return;}
+    cs.forEach(function(c,k){
+      var nm=tx(c.querySelector('.ch-name')),ch={p:p,k:k,f:f,d:d,e:c,name:nm,s:[],n:0};
+      [].forEach.call(c.querySelectorAll('h2[id^="chapter-"]'),function(h){
+        var t=tx(h),m=t.match(/^第[^節]{1,4}節\s*(.*)$/),s={ch:ch,e:h,f:f,d:d,id:h.id,no:ch.s.length+1,name:m?m[1]:t,b:[]},x=h,seen={};
+        while((x=x.nextElementSibling)&&x.tagName!=='H2'){
+          var q=kind(x);if(!q||seen[q])continue;seen[q]=1;
+          var b={e:x,f:f,name:q,u:[]};
+          if(q==='逐句對讀')[].forEach.call(x.querySelectorAll('.rx-sub'),function(g){b.u.push({e:g,f:f,name:tx(g)});});
+          if(q==='論義提要')[].forEach.call(x.querySelectorAll('.rx-lyh'),function(g){b.u.push({e:g,f:f,name:tx(g)});});
+          s.b.push(b);}
+        ch.s.push(s);});
+      if(ch.s.length)out.push(ch);});});
+  if(!ok)return false;
+  out.forEach(function(c,i){c.i=i;});T=out;return true;}
+function topOf(o){return o.f.getBoundingClientRect().top+o.e.getBoundingClientRect().top;}
+function narrow(){return W.innerWidth<=900;}
+function go(o,fl){
+  var pad=(D.getElementById('wnPill').classList.contains('on')||narrow())?70:14;
+  function y(){return Math.max(0,topOf(o)+W.pageYOffset-pad);}
+  hold=Date.now()+900;
+  var far=Math.abs(y()-W.pageYOffset)>W.innerHeight*4;
+  W.scrollTo({top:y(),behavior:far?'auto':'smooth'});
+  if(far)setTimeout(function(){if(Math.abs(topOf(o)-pad)>6)W.scrollTo(0,y());},260);
+  try{var id=o.id||(o.e.id&&/^chapter-/.test(o.e.id)?o.e.id:'');if(id)history.replaceState(null,'','#'+id);}catch(e){}
+  try{o.e.classList.remove('wn-flash');void o.e.offsetWidth;o.e.classList.add('wn-flash');setTimeout(function(){o.e.classList.remove('wn-flash');},1700);}catch(e){}
+  shut();setTimeout(spy,60);setTimeout(spy,900);}
+function link(cls,text,o,title){var a=el('a',cls,text);a.href=o.id?'#'+o.id:'#';if(title)a.title=title;a.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();go(o);});return a;}
+/* ── 地圖卡 ── */
+function inner(){
+  var done=[];
+  T.forEach(function(c){
+    if(done.indexOf(c.d)<0){done.push(c.d);var st=c.d.createElement('style');st.textContent=ICSS;c.d.head.appendChild(st);}
+    c.s.forEach(function(s){
+      var g=s.b[0]&&s.b[0].name==='先看地圖'?s.b[0].e:null;if(!g)return;
+      [].forEach.call(g.querySelectorAll('.rx-rmap .rx-rm'),function(x,i){
+        var no=parseInt(tx(x.querySelector('i')),10)||i+1,t=c.s[no-1];if(!t||x.tagName==='A')return;
+        var a=c.d.createElement('a');a.className=x.className;a.href='#'+t.id;
+        var n=c.d.createElement('i');n.textContent=no;a.appendChild(n);a.appendChild(c.d.createTextNode(t.name));
+        if(t===s)a.setAttribute('aria-current','true');
+        a.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();go(t);});
+        x.parentNode.replaceChild(a,x);});
+      if(s.b.length>1&&!g.querySelector('.wn-in')){
+        var r=c.d.createElement('div');r.className='wn-in';var em=c.d.createElement('em');em.textContent='這一節裡';r.appendChild(em);
+        s.b.slice(1).forEach(function(b){var a=c.d.createElement('a');a.href='#'+s.id;a.textContent=b.name;a.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();go(b);});r.appendChild(a);});
+        g.appendChild(r);}
+    });});}
+/* ── 左欄 ── */
+function rail(){
+  items=[].slice.call(D.querySelectorAll('#sb .sb-item'));
+  typeB=!items.some(function(a){return /^#chapter-/.test(a.getAttribute('href')||'');});
+  function tiles(c){var b=el('div','wn-tiles');c.s.forEach(function(s){var a=link('',String(s.no),s,s.name);s.tile=a;b.appendChild(a);});c.tiles=b;return b;}
+  items.forEach(function(a,i){
+    if(typeB){
+      var p=(parseInt(a.getAttribute('data-ch'),10)||i+1)-1,box=el('div','wn-chs');
+      var cs=T.filter(function(c){return c.p===p;}),sh=cs.map(function(c){return c.name.split(' · ')[0];});
+      cs.forEach(function(c,k){
+        var x=link('wn-ch',null,c);x.appendChild(el('i','',cn(k+1)));x.appendChild(el('span','',sh.indexOf(sh[k])===sh.lastIndexOf(sh[k])?sh[k]:c.name));
+        c.node=x;c.no=k+1;hov(x,c);box.appendChild(x);box.appendChild(tiles(c));});
+      a.parentNode.insertBefore(box,a.nextSibling);a.__box=box;a.__p=p;
+      hov(a,T.filter(function(c){return c.p===p;})[0]);
+    }else{
+      var m=(a.getAttribute('href')||'').match(/^#(chapter-\d+-\d+)-/),c=m&&T.filter(function(c){return c.s[0].id.indexOf(m[1]+'-')===0;})[0];
+      if(!c)return;c.node=a;c.no=i+1;hov(a,c);a.parentNode.insertBefore(tiles(c),a.nextSibling);
+      a.addEventListener('click',function(ev){if(narrow()){ev.preventDefault();ev.stopImmediatePropagation();fly(c,a);}},true);}
+  });
+  if(typeB)T.forEach(function(c){if(c.node)c.node.addEventListener('click',function(ev){if(narrow()){ev.preventDefault();ev.stopImmediatePropagation();fly(c,c.node);}},true);});}
+/* ── 章內目錄 ── */
+var F,tm=0;
+function hov(a,c){if(!c)return;
+  a.addEventListener('mouseenter',function(){if(narrow())return;clearTimeout(tm);tm=setTimeout(function(){fly(c,a);},F.classList.contains('on')?60:140);});
+  a.addEventListener('mouseleave',function(){clearTimeout(tm);if(!narrow())tm=setTimeout(shut,260);});}
+function fly(c,a){
+  F.innerHTML='';F.__c=c;
+  var h=link('wn-fh','',c);h.appendChild(el('small','','第'+cn(c.no||c.k+1)+'章　'+c.s.length+' 節'));h.appendChild(D.createTextNode(c.name));F.appendChild(h);
+  var L=el('div','wn-fl');F.appendChild(L);
+  c.s.forEach(function(s){
+    var r=el('div','wn-fs'+(cur.s===s?' on':'')),t=link('wn-ft','',s);t.appendChild(el('b','',s.no));t.appendChild(el('span','',s.name));r.appendChild(t);
+    var rd=s.b.filter(function(b){return b.name==='逐句對讀';})[0];
+    if(rd&&rd.u.length){var u=el('div','wn-fu');rd.u.forEach(function(g){u.appendChild(link('',g.name,g));});r.appendChild(u);}
+    L.appendChild(r);});
+  F.classList.add('on');
+  if(!narrow()){var y=a.getBoundingClientRect(),H=F.offsetHeight;F.style.top=Math.max(12,Math.min(y.top-10,W.innerHeight-H-12))+'px';}
+  var on=L.querySelector('.wn-fs.on');if(on)L.scrollTop=Math.max(0,on.offsetTop-L.offsetTop-60);}
+function shut(){F.classList.remove('on');S2.classList.remove('on');V.classList.remove('on');if(narrow()){var sb=D.getElementById('sb');if(sb)sb.classList.remove('open');}}
+/* ── 右欄與手機的「這一節」 ── */
+var S1,S2,P,V,drawn=null,exp=null;
+function list(box,s,all){
+  box.innerHTML='';box.appendChild(el('div','wn-sh','第'+cn(s.ch.no||s.ch.k+1)+'章第'+cn(s.no)+'節'+(all?'　'+s.name:'')));
+  var L=el('div','wn-sl');box.appendChild(L);
+  s.b.forEach(function(b){
+    var a=link('',b.name,b);L.appendChild(a);b.links=(b.links||[]).filter(function(x){return D.contains(x);});b.links.push(a);
+    b.u.forEach(function(g){var x=link('sub',g.name,g);x.__b=b;x.style.display=all&&b.name!=='逐句對讀'?'none':'';L.appendChild(x);g.links=(g.links||[]).filter(function(q){return D.contains(q);});g.links.push(x);});});
+  var i=s.ch.s.indexOf(s),pv=i>0?s.ch.s[i-1]:(T[s.ch.i-1]?T[s.ch.i-1].s.slice(-1)[0]:null),nx=s.ch.s[i+1]||(T[s.ch.i+1]?T[s.ch.i+1].s[0]:null),n=el('div','wn-pn');
+  n.appendChild(pv?link('','‹ 上節',pv,pv.name):el('a','off','‹'));n.appendChild(nx?link('','下節 ›',nx,nx.name):el('a','off','›'));box.appendChild(n);}
+function place(){
+  var f=cur.s?cur.s.f:frames[0];if(!f)return;var r=f.getBoundingClientRect(),room=D.documentElement.clientWidth-r.right;
+  var wide=!narrow()&&room>=98;
+  var has=!!(cur.s&&cur.s.b.length);
+  S1.classList.toggle('on',wide&&has);
+  if(wide){S1.style.left=(r.right+(room>150?16:8))+'px';S1.style.width=Math.min(210,room-(room>150?30:14))+'px';S1.classList.toggle('slim',room<150);
+    [].forEach.call(S1.querySelectorAll('a.sub'),function(a){a.style.display=(room>=150&&cur.b===a.__b)?'':'none';});}
+  P.classList.toggle('on',!wide&&!!cur.s);}
+function sel(a,o){(o&&o.links||[]).forEach(function(x){x.classList.toggle('on',a);});}
+function spy(){
+  if(!T.length)return;
+  var line=W.innerHeight*.3,s=null,c=null;
+  for(var i=0;i<T.length;i++){var t=T[i].f.getBoundingClientRect().top+T[i].e.getBoundingClientRect().top;if(t<=line)c=T[i];else break;}
+  if(c){var end=c.f.getBoundingClientRect().top+c.e.getBoundingClientRect().bottom;if(end<0)c=null;}
+  if(c)for(i=0;i<c.s.length;i++){if(topOf(c.s[i])<=line)s=c.s[i];else break;}
+  if(c!==cur.c||s!==cur.s){
+    if(cur.c&&cur.c.tiles)cur.c.tiles.classList.remove('on');if(cur.s&&cur.s.tile)cur.s.tile.classList.remove('on');
+    if(typeB&&cur.c&&cur.c.node)cur.c.node.classList.remove('on');
+    cur.c=c;cur.s=s;cur.b=null;cur.u=null;
+    if(c&&c.tiles)c.tiles.classList.add('on');if(s&&s.tile)s.tile.classList.add('on');
+    if(typeB){if(c&&c.node)c.node.classList.add('on');items.forEach(function(a){if(a.__box)a.__box.classList.toggle('on',!!c&&c.p===a.__p);});}
+    if(s){list(S1,s,false);P.innerHTML='';P.appendChild(el('b','',cn(c.no||c.k+1)+'·'+s.no));P.appendChild(el('span','',s.name));P.appendChild(el('i','','▼'));P.setAttribute('aria-label','這一節的小塊：'+s.name);}
+    keep();}
+  if(s){var b=null,u=null;
+    s.b.forEach(function(x){if(topOf(x)<=line)b=x;});
+    if(b)b.u.forEach(function(x){if(topOf(x)<=line)u=x;});
+    if(b!==cur.b){sel(false,cur.b);cur.b=b;sel(true,b);}
+    if(u!==cur.u){sel(false,cur.u);cur.u=u;sel(true,u);}
+    var on=S1.querySelector('a.sub.on')||S1.querySelector('a.on'),L=S1.querySelector('.wn-sl');
+    if(on&&L&&L.scrollHeight>L.clientHeight){var q=on.offsetTop-L.offsetTop;if(q<L.scrollTop+20||q>L.scrollTop+L.clientHeight-50)L.scrollTop=q-L.clientHeight/2;}}
+  place();}
+function keep(){ /* 左欄自動捲到目前的章 */
+  var sb=D.getElementById('sb'),n=cur.c&&cur.c.node;if(!sb||!n||sb.matches(':hover'))return;
+  var hd=sb.querySelector('.sb-head'),hh=hd?hd.offsetHeight:0,a=n.getBoundingClientRect(),t=cur.c.tiles?cur.c.tiles.getBoundingClientRect().bottom:a.bottom;
+  if(a.top<hh+8)sb.scrollTop+=a.top-hh-14;else if(t>W.innerHeight-14)sb.scrollTop+=Math.min(t-W.innerHeight+30,a.top-hh-14);}
+function start(){
+  F=el('div');F.id='wnFly';F.setAttribute('role','navigation');F.setAttribute('aria-label','章內目錄');S1=el('div');S1.id='wnSec';S2=el('div');S2.id='wnSheet';P=el('button');P.id='wnPill';P.type='button';V=el('div');V.id='wnVeil';
+  [V,F,S1,S2,P].forEach(function(e){D.body.appendChild(e);});
+  F.addEventListener('mouseenter',function(){clearTimeout(tm);});F.addEventListener('mouseleave',function(){if(!narrow())tm=setTimeout(shut,260);});
+  P.addEventListener('click',function(){if(S2.classList.contains('on')){shut();return;}if(!cur.s)return;list(S2,cur.s,true);sel(true,cur.b);sel(true,cur.u);S2.classList.add('on');V.classList.add('on');});
+  V.addEventListener('click',shut);D.addEventListener('keydown',function(e){if(e.key==='Escape')shut();});
+  var tg=D.getElementById('sbToggle');if(tg)tg.addEventListener('click',function(){setTimeout(function(){var sb=D.getElementById('sb');if(!narrow())return;if(sb.classList.contains('open')){S2.classList.remove('on');V.classList.add('on');var c=cur.c||T[0];items.forEach(function(a){if(a.__box)a.__box.classList.toggle('on',a.__p===c.p);});fly(c,c.node||items[0]);}else shut();},0);});
+  inner();rail();
+  var raf=0,ly=W.pageYOffset,usr=0;function mark(){usr=Date.now();}
+  ['wheel','touchmove','keydown'].forEach(function(k){W.addEventListener(k,mark,{passive:true});frames.forEach(function(f){try{f.contentWindow.addEventListener(k,mark,{passive:true});}catch(e){}});});
+  function under(){if(!P.classList.contains('on'))return;var m=(location.hash||'').match(/^#(chapter-\d+-\d+-\d+)$/);if(!m)return;T.forEach(function(c){c.s.forEach(function(q){if(q.id===m[1]){var t=topOf(q);if(t>-4&&t<40)W.scrollBy(0,t-70);}});});}
+  setTimeout(under,1500);W.addEventListener('hashchange',function(){setTimeout(under,1300);});
+  W.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;var y=W.pageYOffset;if(Math.abs(y-ly)>6){P.classList.toggle('up',y>ly&&Date.now()-usr<1500&&Date.now()>hold&&!S2.classList.contains('on'));ly=y;}spy();});},{passive:true});
+  W.addEventListener('resize',spy);setInterval(spy,1500);spy();}
+var tries=0,iv=setInterval(function(){if(scan()){clearInterval(iv);start();}else if(++tries>400)clearInterval(iv);},150);
+})();
+</script><!--/WY-NAV--></body></html>
