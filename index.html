@@ -398,10 +398,27 @@ function wire(f){try{if(f.__wired)return;var d=f.contentDocument;if(!d||!d.body)
 function setup(f){f.addEventListener('load',function(){f.__wired=0;wire(f);});if(f.contentDocument&&f.contentDocument.readyState==='complete'&&f.contentDocument.body&&f.contentDocument.body.childNodes.length)wire(f);}
 window.setupFrame=setup;window.resizeAllFrames=function(){FR().forEach(fit);};FR().forEach(setup);
 window.addEventListener('resize',function(){FR().forEach(fit);});
-/* 深連結：#chapter-品-章-節 */
-function jump(){var m=(location.hash||'').match(/^#chapter-(\d+)-\d+-\d+$/);if(!m)return;var f=FR()[+m[1]-1];if(!f)return;
-  var go=function(){try{var t=f.contentDocument.getElementById(location.hash.slice(1));if(t){fit(f);window.scrollTo(0,f.getBoundingClientRect().top+window.pageYOffset+t.getBoundingClientRect().top-12);}}catch(e){}};
-  setTimeout(go,300);setTimeout(go,1200);}
+/* 深連結：#chapter-品-章-節（WY-JUMP v2：章節框會換新，每次都重新找；讀者一動手就停） */
+var jumpNo=0;
+function jump(){var h=location.hash||'',m=h.match(/^#chapter-(\d+)-\d+-\d+$/);if(!m)return;
+  var me=++jumpNo,id=h.slice(1),k=m[1]?+m[1]-1:0,n=0,c=0,ok=0,last=null,abs=0,quit=false,wins=[],EV=['wheel','touchstart','keydown','mousedown'];
+  function bail(){quit=true;}
+  function bind(w){if(!w||wins.indexOf(w)>-1)return;wins.push(w);EV.forEach(function(e){try{w.addEventListener(e,bail,{passive:true});}catch(x){}});}
+  function done(){wins.forEach(function(w){EV.forEach(function(e){try{w.removeEventListener(e,bail);}catch(x){}});});}
+  function step(){if(quit||me!==jumpNo)return done();
+    try{var fs=FR(),f=fs[k],d=f&&f.contentDocument,t=d&&d.getElementById(id);
+      if(t){bind(f.contentWindow);fit(f);
+        var p=document.getElementById('wnPill'),pad=p&&p.classList.contains('on')?70:12,y=window.pageYOffset;
+        var top=f.getBoundingClientRect().top+t.getBoundingClientRect().top;
+        if(last!==null&&Math.abs(y+top-abs)<4&&Math.abs(y-last)>3&&Math.abs(top-pad)>90)return done(); /* 版面沒變、位置卻變了：讀者拉了捲軸 */
+        var to=Math.max(0,Math.min(Math.round(y+top-pad),document.documentElement.scrollHeight-window.innerHeight));
+        var rd=fs.slice(0,k+1).every(function(g){return g.contentDocument&&g.contentDocument.readyState==='complete';}); /* 前面的框都撐開了才算定位 */
+        if(Math.abs(y-to)>2){window.scrollTo(0,to);ok=0;}else if(rd)ok++;
+        last=window.pageYOffset;abs=y+top;c++;}
+    }catch(x){}
+    if(ok>=9||c>80||++n>300)return done();
+    setTimeout(step,150);}
+  bind(window);setTimeout(step,60);}
 window.addEventListener('load',jump);window.addEventListener('hashchange',jump);
 /* 側欄 active（依 iframe 內各章）＋進度 */
 var items=[].slice.call(document.querySelectorAll('.sb-item'));
