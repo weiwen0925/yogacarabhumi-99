@@ -1753,14 +1753,16 @@ sres.addEventListener('click',function(ev){var c=ev.target&&ev.target.closest?ev
 .wn-tiles a{width:26px;height:25px;line-height:24px;text-align:center;font-size:13.5px;border-radius:7px;text-decoration:none;color:#d4c4a8;border:1px solid rgba(212,168,75,.34);box-sizing:border-box;transition:background .15s}
 .wn-tiles a:hover,.wn-tiles a:focus-visible{background:rgba(184,134,11,.4);color:#fff;outline:0}
 .wn-tiles a.on{background:#d4a84b;color:#1e1a14;font-weight:700;border-color:#d4a84b}
-.wn-chs{display:none;flex-direction:column;width:100%;gap:1px;margin:0 0 6px}
+/* 章放在一個框裡，寫『第一章』、不用圓圈，和外面那一層的地、品分得開 */
+.wn-chs{display:none;flex-direction:column;width:calc(100% - 4px);gap:2px;margin:1px auto 10px;padding:4px 1px;box-sizing:border-box;background:rgba(0,0,0,.26);border:1px solid rgba(212,168,75,.26);border-radius:10px}
 .wn-chs.on{display:flex}
-.wn-ch{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 5px;text-decoration:none;color:#d4c4a8;border-radius:8px;font-family:"Noto Sans TC",sans-serif}
+.wn-chs .wn-tiles{width:84px;gap:4px 2px;margin:3px auto 7px}
+.wn-ch{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 1px;text-decoration:none;color:#d4c4a8;border-radius:7px;font-family:"Noto Sans TC",sans-serif}
 .wn-ch:hover{background:rgba(184,134,11,.16)}
 .wn-ch.on{background:rgba(184,134,11,.24)}
-.wn-ch i{font-style:normal;width:27px;height:27px;line-height:25px;border-radius:50%;border:1.3px solid #b8860b;color:#d4a84b;text-align:center;font-size:14.5px;font-weight:600;box-sizing:border-box}
-.wn-ch.on i{background:#b8860b;color:#1e1a14}
-.wn-ch span{font-size:12.5px;line-height:1.35;text-align:center;opacity:.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wn-ch i{font-style:normal;color:#d4a84b;font-size:12px;line-height:1.4;letter-spacing:1px;margin-right:-1px}
+.wn-ch.on i{font-weight:700}.wn-ch.on span{color:#fff;opacity:1}
+.wn-ch span{font-size:12px;line-height:1.4;text-align:center;opacity:.9;max-width:100%;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 /* 章內目錄（滑到左欄的章，或手機按選單鈕時出現） */
 #wnFly{position:fixed;left:100px;top:0;width:372px;max-height:calc(100vh - 24px);z-index:8996;display:none;flex-direction:column;background:#fffdf7;color:#2c2416;border:1px solid #d4c4a8;border-left:4px solid #b8860b;border-radius:0 12px 12px 0;box-shadow:0 10px 34px rgba(44,36,22,.28);font-family:"Noto Sans TC",sans-serif;box-sizing:border-box}
 #wnFly.on{display:flex}
@@ -1814,6 +1816,8 @@ a.wn-fh:hover{background:#f8f1e2}
 @media(max-width:900px){#wnFly{left:100px;right:10px;width:auto;top:12px!important;border-radius:0 12px 12px 0}
  .wn-ft{font-size:16.5px;padding:3px 0}.wn-fu a{font-size:15px;padding:4px 6px}}
 @media(min-width:901px){#wnPill{left:116px;right:auto;width:min(460px,calc(100vw - 420px))}#wnSheet{left:116px;right:auto;width:min(460px,calc(100vw - 420px))}}
+#sb .sb-label{text-wrap:balance}
+@media(max-width:900px){#sb .sb-head{padding-top:64px}}
 @media print{#wnFly,#wnSec,#wnPill,#wnSheet,#wnVeil{display:none!important}}
 </style><script id="wy-nav-js">
 (function(){
@@ -1896,16 +1900,19 @@ function inner(){
         g.appendChild(r);}
     });});}
 /* ── 左欄 ── */
+/* 章名折行：冒號、間隔號、括號處換行；與、到、至、之餘前面可以折，不從詞中間斷開 */
+function brk(t){t=t.replace(/\s*·\s*/g,'\n').replace(/：/,'：\n');if(t.length>6)t=t.replace(/（/g,'\n（');return t.split('\n').map(function(q){return q.length>6?q.replace(/([^\n、，；])(與|到|至|由|的)/g,function(m,a,b,i){return i>0?a+'\u200b'+b:m;}).replace(/^([^\u200b、，；]{4,6})(?=原典|種姓相|成熟方便|有心無心|決擇|示範)/,'$1\u200b'):q;}).join('\n').trim();}
 function rail(){
   items=[].slice.call(D.querySelectorAll('#sb .sb-item'));
+  items.forEach(function(a){var b=a.querySelector('.sb-label'),t=tx(b);if(t.length>7&&t.indexOf('、')>0){b.textContent=t.replace('、','、\n');b.style.whiteSpace='pre-line';}});
   typeB=!items.some(function(a){return /^#chapter-/.test(a.getAttribute('href')||'');});
   function tiles(c){var b=el('div','wn-tiles');c.s.forEach(function(s){var a=link('',String(s.no),s,s.name);s.tile=a;b.appendChild(a);});c.tiles=b;return b;}
   items.forEach(function(a,i){
     if(typeB){
       var p=(parseInt(a.getAttribute('data-ch'),10)||i+1)-1,box=el('div','wn-chs');
-      var cs=T.filter(function(c){return c.p===p;}),sh=cs.map(function(c){return c.name.split(' · ')[0];});
+      var cs=T.filter(function(c){return c.p===p;}),sh=cs.map(function(c){return c.name.split(/\s*·\s*/)[0];});
       cs.forEach(function(c,k){
-        var x=link('wn-ch',null,c);x.appendChild(el('i','',cn(k+1)));x.appendChild(el('span','',sh.indexOf(sh[k])===sh.lastIndexOf(sh[k])?sh[k]:c.name));
+        var x=link('wn-ch',null,c);x.appendChild(el('i','','第'+cn(k+1)+'章'));x.appendChild(el('span','',brk(sh.indexOf(sh[k])===sh.lastIndexOf(sh[k])?sh[k]:c.name)));
         c.node=x;c.no=k+1;hov(x,c);box.appendChild(x);box.appendChild(tiles(c));});
       a.parentNode.insertBefore(box,a.nextSibling);a.__box=box;a.__p=p;
       hov(a,T.filter(function(c){return c.p===p;})[0]);
